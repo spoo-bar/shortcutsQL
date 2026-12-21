@@ -115,6 +115,8 @@ struct CodableModelTests {
         #expect(query(0).effectiveHistoryLimit == 1)
         #expect(query(7).effectiveHistoryLimit == 7)
         #expect(query(999).effectiveHistoryLimit == 50)
+        #expect(query(nil).effectiveHistoryLimit(fallback: 12) == 12)
+        #expect(query(7).effectiveHistoryLimit(fallback: 12) == 7)
     }
 
     @Test("QueryHistoryEntry round-trips through JSON")
