@@ -74,9 +74,22 @@ struct SavedQuery: Identifiable, Hashable, Codable {
     /// missing key must not fail the whole decode and drop every saved query).
     var historyLimit: Int? = nil
 
+    /// The allowed range for any history limit.
+    static let historyLimitRange = 1...50
+
     /// The effective number of results to keep, clamped to a sane range.
     var effectiveHistoryLimit: Int {
-        max(1, min(historyLimit ?? Self.defaultHistoryLimit, 50))
+        effectiveHistoryLimit(fallback: Self.defaultHistoryLimit)
+    }
+
+    /// The effective number of results to keep, using `fallback` (e.g. the
+    /// default chosen in Settings) when this query sets no limit of its own.
+    func effectiveHistoryLimit(fallback: Int) -> Int {
+        Self.clampHistoryLimit(historyLimit ?? fallback)
+    }
+
+    static func clampHistoryLimit(_ limit: Int) -> Int {
+        max(historyLimitRange.lowerBound, min(limit, historyLimitRange.upperBound))
     }
 
     /// e.g. "1 row" / "25 rows", or nil if the query hasn't run.

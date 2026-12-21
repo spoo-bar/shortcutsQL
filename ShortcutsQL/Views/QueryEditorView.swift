@@ -44,7 +44,7 @@ struct QueryEditorView: View {
         _serverID = State(initialValue: server?.id ?? "")
         _database = State(initialValue: query?.database ?? server?.databases.first?.name ?? "")
         _sql = State(initialValue: query?.sql ?? "")
-        _historyLimit = State(initialValue: query?.historyLimit ?? SavedQuery.defaultHistoryLimit)
+        _historyLimit = State(initialValue: query?.historyLimit ?? store.defaultHistoryLimit)
     }
 
     private var isEditing: Bool { query != nil }
@@ -184,7 +184,7 @@ struct QueryEditorView: View {
     @ViewBuilder
     private var historySection: some View {
         Section {
-            Stepper(value: $historyLimit, in: 1...50) {
+            Stepper(value: $historyLimit, in: SavedQuery.historyLimitRange) {
                 HStack {
                     Text("Keep last")
                     Spacer()

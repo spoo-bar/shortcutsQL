@@ -55,7 +55,7 @@ struct RunSavedQueryIntent: AppIntent {
                     ranAt: ranAt,
                     resultJSON: result.table.json
                 ),
-                limit: saved.effectiveHistoryLimit
+                limit: saved.effectiveHistoryLimit(fallback: store2.defaultHistoryLimit)
             )
         }
 

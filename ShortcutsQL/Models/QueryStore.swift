@@ -19,6 +19,9 @@ final class QueryStore {
     /// UserDefaults key mirroring the `@AppStorage("historyEnabled")` toggle so
     /// the Shortcuts intents (which have no SwiftUI environment) can read it.
     static let historyEnabledKey = "historyEnabled"
+    /// UserDefaults key mirroring the `@AppStorage("defaultHistoryLimit")`
+    /// Settings stepper: how many results to keep when a query sets no limit.
+    static let defaultHistoryLimitKey = "defaultHistoryLimit"
 
     /// Loads persisted metadata. Pass explicit arrays (e.g. in previews) to
     /// bypass persistence.
@@ -31,6 +34,13 @@ final class QueryStore {
 
     /// Whether result history is turned on. Mirrors the Settings toggle.
     var isHistoryEnabled: Bool { defaults.bool(forKey: Self.historyEnabledKey) }
+
+    /// The history limit chosen in Settings, used for new queries and for
+    /// queries that set no limit of their own.
+    var defaultHistoryLimit: Int {
+        let stored = defaults.integer(forKey: Self.defaultHistoryLimitKey)
+        return stored == 0 ? SavedQuery.defaultHistoryLimit : SavedQuery.clampHistoryLimit(stored)
+    }
 
     // MARK: Queries
 

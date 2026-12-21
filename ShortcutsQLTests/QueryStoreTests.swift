@@ -102,6 +102,16 @@ struct QueryStoreTests {
         #expect(store.isHistoryEnabled == true)
     }
 
+    @Test("defaultHistoryLimit falls back, reflects Settings, and clamps")
+    func defaultHistoryLimit() {
+        let (store, defaults) = makeStore()
+        #expect(store.defaultHistoryLimit == SavedQuery.defaultHistoryLimit)
+        defaults.set(12, forKey: QueryStore.defaultHistoryLimitKey)
+        #expect(store.defaultHistoryLimit == 12)
+        defaults.set(999, forKey: QueryStore.defaultHistoryLimitKey)
+        #expect(store.defaultHistoryLimit == 50)
+    }
+
     @Test("Recording history prepends (newest first) and trims to the limit")
     func recordHistoryTrims() {
         let (store, _) = makeStore()
