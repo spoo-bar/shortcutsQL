@@ -34,12 +34,12 @@
     <p>On your device, in the iOS Keychain, marked to stay on this device only. They are never uploaded to us or any third party. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
 
     <h3>Does ShortcutsQL send my data anywhere?</h3>
-    <p>Only to the PostgreSQL, MySQL and MariaDB servers you connect to, over an encrypted SSL/TLS connection. The app has no backend of its own and collects no data.</p>
+    <p>Only to the PostgreSQL, MySQL and MariaDB servers you connect to, over an encrypted SSL/TLS connection unless you turn off <strong>Use SSL</strong> for a server. The app has no backend of its own and collects no data.</p>
 
     <h3>My connection fails — what should I check?</h3>
     <ul>
       <li>Confirm the host and port are correct and reachable from your device's network.</li>
-      <li>Make sure your database server accepts SSL/TLS connections.</li>
+      <li>Make sure your database server accepts SSL/TLS connections. If it doesn't support SSL, turn off <strong>Use SSL</strong> when editing the server (traffic to it will then be unencrypted).</li>
       <li>Double-check the username and password, and that the user has access to the database.</li>
       <li>If your server is behind a firewall or VPN, ensure your device can reach it.</li>
     </ul>
@@ -47,8 +47,11 @@
     <h3>Can I run queries from the Shortcuts app?</h3>
     <p>Yes. Saved queries are exposed as Shortcuts actions so you can include them in your own automations.</p>
 
+    <h3>How does query history work?</h3>
+    <p>Turn on <strong>Enable History</strong> in Settings and the app keeps the last few results of each query as it runs from Shortcuts. Choose how many to keep when editing a query, and use the "Historical" Shortcuts action to get them back as JSON. History stays on your device.</p>
+
     <h3>How do I delete my data?</h3>
-    <p>Delete a saved query or server to remove its stored details and credentials, or delete the app to remove everything from your device.</p>
+    <p>Delete a saved query or server to remove its stored details, history and credentials, use <strong>Clear History</strong> on a query to remove just its stored results, or delete the app to remove everything from your device.</p>
 
     <footer class="site">
       <span>© 2026 Spoorthi Satheesha</span>
