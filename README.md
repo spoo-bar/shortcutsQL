@@ -6,7 +6,7 @@ A SwiftUI iOS app.
 
 | Engine | Default port | Driver |
 | --- | --- | --- |
-| PostgreSQL | 5432 | [PostgresClientKit](https://github.com/codewinsdotcom/PostgresClientKit) |
+| PostgreSQL | 5432 | [PostgresClientKit](https://github.com/codewinsdotcom/PostgresClientKit) (vendored) |
 | MySQL | 3306 | [MySQLNIO](https://github.com/vapor/mysql-nio) |
 | MariaDB | 3306 | [MySQLNIO](https://github.com/vapor/mysql-nio) |
 
@@ -20,6 +20,10 @@ advertises it and connects in plaintext when it doesn't. Neither validates the
 server certificate — MySQL, MariaDB and PostgreSQL servers overwhelmingly
 present the self-signed certificate generated on first start — so traffic is
 encrypted but not protected against an active man-in-the-middle.
+
+PostgresClientKit is archived upstream, so v1.5.0 is vendored in
+`Vendor/PostgresClientKit` with one change: it no longer sends `bytea_output` as a
+startup parameter, which PgBouncer and similar poolers reject.
 
 ## Requirements
 
@@ -46,6 +50,7 @@ ShortcutsQL/                 # App sources (file-system synchronized group)
   Models/                    # Engines, connection services, query store, SQL validation
   Views/                     # Home, query editor, databases, settings
   Assets.xcassets/           # App icon & accent color
+Vendor/PostgresClientKit/    # Patched PostgreSQL driver (local Swift package)
 ShortcutsQLTests/            # Unit tests (Swift Testing)
   ShortcutsQLTests.swift
 .github/workflows/ci.yml     # CI: builds & tests on every PR to main

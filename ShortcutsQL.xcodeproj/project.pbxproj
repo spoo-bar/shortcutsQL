@@ -164,7 +164,7 @@
 			packageReferences = (
 				AABB00000000000000000090 /* XCRemoteSwiftPackageReference "Runestone" */,
 				AABB00000000000000000091 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */,
-				AABB00000000000000000092 /* XCRemoteSwiftPackageReference "PostgresClientKit" */,
+				AABB00000000000000000092 /* XCLocalSwiftPackageReference "Vendor/PostgresClientKit" */,
 				AABB00000000000000000093 /* XCRemoteSwiftPackageReference "mysql-nio" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -466,6 +466,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		AABB00000000000000000092 /* XCLocalSwiftPackageReference "Vendor/PostgresClientKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/PostgresClientKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		AABB00000000000000000090 /* XCRemoteSwiftPackageReference "Runestone" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -481,14 +488,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 0.1.0;
-			};
-		};
-		AABB00000000000000000092 /* XCRemoteSwiftPackageReference "PostgresClientKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/codewinsdotcom/PostgresClientKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.5.0;
 			};
 		};
 		AABB00000000000000000093 /* XCRemoteSwiftPackageReference "mysql-nio" */ = {
@@ -514,7 +513,6 @@
 		};
 		AABB00000000000000000082 /* PostgresClientKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AABB00000000000000000092 /* XCRemoteSwiftPackageReference "PostgresClientKit" */;
 			productName = PostgresClientKit;
 		};
 		AABB00000000000000000083 /* MySQLNIO */ = {
